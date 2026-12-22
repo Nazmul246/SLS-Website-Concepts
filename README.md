@@ -11,6 +11,8 @@ Live: https://sls-concepts.vercel.app (change this if Vercel gives a different a
 ├── index.html      Fallback root page (only seen locally; Vercel redirects / to shopliftstudio.com)
 ├── vercel.json     Root redirect, trailing slashes and noindex
 ├── README.md
+├── louisayy-redesign/
+│   └── index.html  → https://louisayy-redesign.vercel.app/
 └── sharp/
     └── index.html  → /sharp/
 ```
