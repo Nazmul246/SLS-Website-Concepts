@@ -9,15 +9,12 @@
       rel="stylesheet"
     />
     <style>
-      /* palette taken from sharpstore.in: charcoal, lemon, lime */
+      /* sharpstore.in palette: charcoal base, lemon as a small accent only */
       :root {
         --black: #1f1f21;
         --charcoal-2: #2b2b2e;
         --lemon: #e3fc02;
         --lime: #a4de02;
-        /* card colour for the tee photos; their khaki backdrop is swapped
-           for this in the browser (see recolor() in the script) */
-        --tee: #c5d401;
         --white: #fff;
         --grey: #ececee;
         --mute: #6b6b73;
@@ -63,8 +60,8 @@
         font-size: clamp(1.8rem, 4.5vw, 3.4rem);
       }
       .bar {
-        background: var(--lime);
-        color: var(--black);
+        background: var(--black);
+        color: var(--lemon);
         font-weight: 600;
         text-align: center;
         padding: 9px;
@@ -94,8 +91,8 @@
       }
       .btn {
         display: inline-block;
-        background: var(--lemon);
-        color: var(--black);
+        background: var(--black);
+        color: var(--lemon);
         font-weight: 700;
         padding: 16px 34px;
         border-radius: 99px;
@@ -105,8 +102,7 @@
         transform: translateY(-3px);
       }
       .hero {
-        background: var(--black);
-        color: var(--white);
+        background: var(--grey);
         text-align: center;
         padding: 64px 5vw 0;
         overflow: hidden;
@@ -119,7 +115,7 @@
         animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
       }
       .hero p {
-        color: #ffffffbf;
+        color: var(--mute);
         margin-bottom: 28px;
         animation: rise 0.9s 0.15s both;
       }
@@ -143,8 +139,9 @@
         aspect-ratio: 7/8;
         overflow: hidden;
         border-radius: 18px 18px 0 0;
-        background: var(--tee);
-        box-shadow: 0 20px 60px #0006;
+        --card: #fff;
+        background: var(--card);
+        box-shadow: 0 20px 60px #0003;
         transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
       }
       .tee img {
@@ -355,9 +352,6 @@
         width: max-content;
         will-change: transform;
       }
-      .rows div:first-child {
-        color: var(--lemon);
-      }
       .rows div + div {
         color: transparent;
         -webkit-text-stroke: 1.5px var(--white);
@@ -388,9 +382,10 @@
         margin-top: 40px;
         border-radius: 28px;
         overflow: hidden;
-        background: var(--tee);
+        --card: var(--grey);
+        background: var(--card);
         color: var(--black);
-        box-shadow: 0 -16px 40px #1f1f2126;
+        box-shadow: 0 -12px 40px #0001;
       }
       .panel:nth-child(2) {
         top: 110px;
@@ -446,13 +441,10 @@
         font-style: normal;
         font-size: 0.8rem;
         font-weight: 700;
-        border: 1.5px solid;
         border-radius: 99px;
-        padding: 4px 10px;
-      }
-      .panel .btn {
-        background: var(--black);
-        color: var(--lemon);
+        padding: 5px 11px;
+        background: var(--lemon);
+        color: var(--black);
       }
       @media (max-width: 700px) {
         .panel {
@@ -514,12 +506,8 @@
         grid-template-columns: 1fr auto 1fr;
         gap: 20px;
         padding: 14px 4vw;
-        background: var(--black);
-        color: var(--white);
-        border-bottom: 1px solid #ffffff14;
-      }
-      header nav a:hover {
-        color: var(--lemon);
+        background: #fff;
+        border-bottom: 1px solid #e6e6e9;
       }
       header nav {
         justify-content: center;
@@ -572,10 +560,9 @@
         left: 0;
         right: 0;
         top: 100%;
-        background: var(--black);
-        border-top: 1px solid #ffffff14;
+        background: #fff;
         padding: 8px 6vw 20px;
-        box-shadow: 0 20px 30px #0004;
+        box-shadow: 0 20px 30px #0002;
       }
       .menu div a {
         display: block;
@@ -1507,11 +1494,14 @@
       // The tee photos are shot on khaki. Swap that backdrop, and the tee's
       // shadow on it, for the card colour; the tee and its print keep their
       // real colours. A pixel counts as backdrop when it is khaki made
-      // lighter or darker (its channels keep khaki's proportions).
+      // lighter or darker (its channels keep khaki's proportions) and it
+      // connects to the photo's edge, so khaki-like print colours inside
+      // the tee (the Creeper's dirt) are left alone.
       const KHAKI = [221, 215, 163];
-      const CARD = [197, 212, 1]; // --tee
       function recolor(img) {
         const src = img.dataset.src;
+        const bg = getComputedStyle(img.closest(".tee, .panel")).backgroundColor;
+        const CARD = bg.match(/\d+/g).slice(0, 3).map(Number);
         const done = (url) => {
           img.src = url;
           img.classList.add("ready");
@@ -1528,16 +1518,44 @@
             c.drawImage(im, 0, 0);
             const data = c.getImageData(0, 0, cv.width, cv.height);
             const p = data.data;
-            for (let i = 0; i < p.length; i += 4) {
+            const W = cv.width,
+              H = cv.height;
+            // how strongly each pixel looks like backdrop, 0..1
+            const wt = new Float32Array(W * H);
+            for (let n = 0; n < W * H; n++) {
+              const i = n * 4;
               const k = (p[i] + p[i + 1] + p[i + 2]) / 599; // 599 = khaki's sum
               if (k < 0.3) continue; // the black tee itself
               const dr = p[i] - KHAKI[0] * k;
               const dg = p[i + 1] - KHAKI[1] * k;
               const db = p[i + 2] - KHAKI[2] * k;
               const off = Math.sqrt(dr * dr + dg * dg + db * db) / (599 * k);
-              const w = off < 0.03 ? 1 : off > 0.07 ? 0 : (0.07 - off) / 0.04;
-              if (!w) continue;
-              const s = Math.min(k, 1);
+              wt[n] = off < 0.03 ? 1 : off > 0.07 ? 0 : (0.07 - off) / 0.04;
+            }
+            // flood fill from the edges through backdrop-like pixels
+            const seen = new Uint8Array(W * H);
+            const stack = [];
+            const push = (n) => {
+              if (!seen[n] && wt[n] > 0) {
+                seen[n] = 1;
+                stack.push(n);
+              }
+            };
+            for (let x = 0; x < W; x++) push(x), push((H - 1) * W + x);
+            for (let y = 0; y < H; y++) push(y * W), push(y * W + W - 1);
+            while (stack.length) {
+              const n = stack.pop();
+              const x = n % W;
+              if (x > 0) push(n - 1);
+              if (x < W - 1) push(n + 1);
+              if (n >= W) push(n - W);
+              if (n < W * (H - 1)) push(n + W);
+            }
+            for (let n = 0; n < W * H; n++) {
+              if (!seen[n]) continue;
+              const i = n * 4;
+              const w = wt[n];
+              const s = Math.min((p[i] + p[i + 1] + p[i + 2]) / 599, 1);
               for (let j = 0; j < 3; j++)
                 p[i + j] = p[i + j] * (1 - w) + CARD[j] * s * w;
             }
