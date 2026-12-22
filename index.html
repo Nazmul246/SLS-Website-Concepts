@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shoplift Studio | Store concepts for creators</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Archivo,system-ui,sans-serif;background:#0d0d0f;color:#fff}
+main{max-width:1000px;margin:0 auto;padding:40px 24px}
+header{font-weight:900;font-stretch:125%}
+h1{font-size:clamp(2.6rem,9vw,6.5rem);font-weight:900;font-stretch:125%;line-height:1;letter-spacing:-.02em;padding:14vh 0 24px}
+h1 span{display:block;animation:up .9s cubic-bezier(.2,.8,.2,1) both}
+h1 span+span{animation-delay:.15s;color:#c8ff4d}
+@keyframes up{from{opacity:0;transform:translateY(50px)}}
+.lead{max-width:48ch;color:#b4b4bd;font-size:1.15rem;line-height:1.6}
+.btn{display:inline-block;margin-top:32px;background:#c8ff4d;color:#000;font-weight:800;padding:16px 30px;border-radius:99px;text-decoration:none}
+ol{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:14vh 0 8vh}
+li{border:1px solid #fff2;border-radius:18px;padding:24px;color:#b4b4bd;line-height:1.5}
+li b{display:block;color:#fff;font-size:1.2rem;margin-bottom:8px}
+footer{border-top:1px solid #fff2;padding-top:24px;color:#8a8a93;font-size:.85rem}
+@media(prefers-reduced-motion:reduce){h1 span{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <header>Shoplift Studio</header>
+  <h1><span>Your fans deserve</span><span>a better store.</span></h1>
+  <p class="lead">We design store concepts for creators. If we sent you a link, it was made for your brand. Open it on your phone and tell us what you think.</p>
+  <a class="btn" href="mailto:hello@example.com">Talk to us</a>
+  <ol>
+    <li><b>1. Concept</b>We design a new homepage using your products and visuals.</li>
+    <li><b>2. Feedback</b>You tell us what to keep and what to change.</li>
+    <li><b>3. Build</b>We turn the approved design into your Shopify store.</li>
+  </ol>
+  <footer>Concept pages are unofficial design proposals. All brands and images belong to their owners.</footer>
+</main>
+</body>
+</html>
