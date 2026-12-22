@@ -995,8 +995,22 @@
       .copy {
         border-top: 1px solid #fff2;
         padding-top: 22px;
-        opacity: 0.6;
         font-size: 0.8rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px 24px;
+        color: #fff9;
+      }
+      .credit a {
+        color: #fff;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .credit span {
+        display: block;
+        margin-top: 4px;
+        opacity: 0.7;
       }
       @media (max-width: 900px) {
         header nav {
@@ -1297,7 +1311,18 @@
           >
         </div>
       </div>
-      <p class="copy">© 2026 SHARP</p>
+      <div class="copy">
+        <p>© 2026 SHARP</p>
+        <p class="credit">
+          Concept by
+          <a href="https://www.shopliftstudio.com/" target="_blank" rel="noopener"
+            >Shoplift Studio</a
+          >
+          ·
+          <a href="mailto:info@shopliftstudio.com">info@shopliftstudio.com</a>
+          <span>Unofficial design proposal. Brand and images belong to SHARP.</span>
+        </p>
+      </div>
     </footer>
     <script>
       const CDN = "https://www.sharpstore.in/cdn/shop/files/";

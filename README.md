@@ -8,8 +8,8 @@ Live: https://sls-concepts.vercel.app (change this if Vercel gives a different a
 
 ```
 /
-├── index.html      Studio page shown at the root
-├── vercel.json     Trailing slashes and noindex
+├── index.html      Fallback root page (only seen locally; Vercel redirects / to shopliftstudio.com)
+├── vercel.json     Root redirect, trailing slashes and noindex
 ├── README.md
 └── sharp/
     └── index.html  → /sharp/

@@ -1,5 +1,8 @@
 {
   "trailingSlash": true,
+  "redirects": [
+    { "source": "/", "destination": "https://www.shopliftstudio.com/", "permanent": false }
+  ],
   "headers": [
     { "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
   ]
