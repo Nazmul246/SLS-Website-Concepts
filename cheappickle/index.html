@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CheapPickle | Hoodies, Shirts and Pickle Gear</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="ticker" aria-hidden="true"><div>
+  <span>Check out the new drop</span><span>Made to order</span><span>Designs by @FilsonInk</span><span>Hoodies, tees, beanies and stickers</span>
+  <span>Check out the new drop</span><span>Made to order</span><span>Designs by @FilsonInk</span><span>Hoodies, tees, beanies and stickers</span>
+</div></div>
+
+<header id="siteHeader">
+  <div class="wrap bar">
+    <a class="logo" href="#">CheapPickle</a>
+    <nav id="nav">
+      <a href="#shop">Shop</a><a href="#hoodie">The hoodie</a><a href="#stickers">Stickers</a><a href="#videos">Videos</a><a href="#" data-shop-link>All products</a>
+    </nav>
+    <div class="right">
+      <a class="cart" href="#" id="cartBtn" data-shop-link>Cart <span class="cart-badge" id="cartBadge" hidden>0</span></a>
+      <button id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <h1 class="hero-anim">Kind of a <em>big dill</em></h1>
+      <p class="hero-anim">The new drop is here. Embroidered hoodies and boxy, garment-dyed shirts with the pickle stitched on.</p>
+      <div class="actions hero-anim">
+        <a class="btn" href="#shop">Shop the drop</a>
+        <a class="btn ghost" href="#hoodie">See the hoodie</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <a class="shot a hero-anim" href="#" data-shop-link>
+        <img data-img="hoodie1" alt="Embroidered CheapPickle hoodie"><span>Embroidered Hoodie <b>$42.99</b></span></a>
+      <a class="shot b hero-anim" href="#" data-shop-link>
+        <img data-img="tee1" alt="Oversized embroidered CheapPickle shirt"><span>Oversized Tee <b>$38</b></span></a>
+    </div>
+  </section>
+
+  <div class="cats">
+    <a href="#shop" data-jump="hoodies" class="reveal"><div><img data-img="phood1" alt=""></div><strong>Hoodies</strong></a>
+    <a href="#shop" data-jump="tees" class="reveal"><div><img data-img="pshirt1" alt=""></div><strong>Shirts</strong></a>
+    <a href="#shop" data-jump="hats" class="reveal"><div><img data-img="beanie1" alt=""></div><strong>Beanies</strong></a>
+    <a href="#shop" data-jump="cases" class="reveal"><div><img data-img="caseC" alt=""></div><strong>Cases</strong></a>
+    <a href="#shop" data-jump="extras" class="reveal"><div><img data-img="mugB" alt=""></div><strong>Extras</strong></a>
+  </div>
+
+  <section class="pad wrap" id="shop">
+    <div class="head reveal">
+      <h2>Pick your pickle</h2>
+      <div class="tabs">
+        <button class="tab" data-f="all" aria-pressed="true">All</button>
+        <button class="tab" data-f="hoodies" aria-pressed="false">Hoodies</button>
+        <button class="tab" data-f="tees" aria-pressed="false">Shirts</button>
+        <button class="tab" data-f="hats" aria-pressed="false">Beanies</button>
+        <button class="tab" data-f="cases" aria-pressed="false">Cases</button>
+        <button class="tab" data-f="extras" aria-pressed="false">Extras</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="feature" id="hoodie">
+    <div class="gallery reveal">
+      <img id="galleryMain" data-img="hoodie1" alt="Embroidered CheapPickle hoodie">
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+    <div class="spec reveal">
+      <h2>The heavy one</h2>
+      <p>It runs a little small to true to size. If you are unsure, go one size up.</p>
+      <dl>
+        <div><dt>Fabric</dt><dd>65% ring-spun cotton, 35% polyester</dd></div>
+        <div><dt>Weight</dt><dd>8.5 oz heavyweight</dd></div>
+        <div><dt>Fit</dt><dd>Regular, unisex</dd></div>
+        <div><dt>Model</dt><dd>5'8", wearing XL</dd></div>
+        <div><dt>Sizes</dt><dd>S to 3XL</dd></div>
+      </dl>
+      <div class="feature-pickers" id="featurePickers"></div>
+      <a class="btn" href="#" id="featureBuy" data-shop-link>Get the hoodie, $42.99</a>
+    </div>
+  </section>
+
+  <section class="pad stickers" id="stickers">
+    <div class="wrap">
+      <div class="head reveal"><h2>Stick 'em anywhere</h2><p>Holographic, $7 each. Drag them around.</p></div>
+      <div class="board" id="board"></div>
+    </div>
+  </section>
+
+  <section class="pad wrap">
+    <div class="head reveal"><h2>Wear it boxy</h2><p>100% cotton, 7.1 oz, pre-shrunk. Take your normal size.</p></div>
+    <div class="duo">
+      <a class="tee reveal" href="#" data-shop-link style="text-decoration:none">
+        <img data-img="tee3" alt="Oversized shirt"><div><span>Oversized Embroidered Shirt</span><span>$38</span></div></a>
+      <a class="tee reveal" href="#" data-shop-link style="text-decoration:none">
+        <img data-img="tee4" alt="Oversized shirt, another view"><div><span>Model is 5'11", wearing L</span><span>Shop</span></div></a>
+    </div>
+  </section>
+
+  <section class="pad videos" id="videos">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="yt-heading">
+          <h2>Recent YouTube uploads</h2>
+          <span class="yt-status" id="ytStatus">Latest from @CheapPickle</span>
+        </div>
+        <a class="btn" href="https://youtube.com/channel/UCI6iuVp86M118Pa2_0NcjOw" target="_blank" rel="noopener">Visit channel</a>
+      </div>
+      <div class="yt-grid" id="ytGrid">
+        <a class="yt reveal" href="https://www.youtube.com/watch?v=JLLH7Ekllh0" data-yt-id="JLLH7Ekllh0" data-yt-title="This HAS To Be Fake" target="_blank" rel="noopener">
+          <span class="thumb">
+            <img src="https://i.ytimg.com/vi/JLLH7Ekllh0/mqdefault.jpg" alt="This HAS To Be Fake" loading="lazy">
+            <span class="yt-badge">Short</span>
+            <span class="play" aria-hidden="true"></span>
+          </span>
+          <span class="yt-body">
+            <strong>This HAS To Be Fake</strong>
+            <span class="yt-meta">Watch clip &rarr;</span>
+          </span>
+        </a>
+        <a class="yt reveal" href="https://www.youtube.com/watch?v=5VN6-FzoV3c" data-yt-id="5VN6-FzoV3c" data-yt-title="would you choose this?" target="_blank" rel="noopener">
+          <span class="thumb">
+            <img src="https://i.ytimg.com/vi/5VN6-FzoV3c/mqdefault.jpg" alt="would you choose this?" loading="lazy">
+            <span class="yt-badge">Short</span>
+            <span class="play" aria-hidden="true"></span>
+          </span>
+          <span class="yt-body">
+            <strong>would you choose this?</strong>
+            <span class="yt-meta">Watch clip &rarr;</span>
+          </span>
+        </a>
+        <a class="yt reveal" href="https://www.youtube.com/watch?v=EKhhaNrpzs4" data-yt-id="EKhhaNrpzs4" data-yt-title="is this real?" target="_blank" rel="noopener">
+          <span class="thumb">
+            <img src="https://i.ytimg.com/vi/EKhhaNrpzs4/mqdefault.jpg" alt="is this real?" loading="lazy">
+            <span class="yt-badge">Short</span>
+            <span class="play" aria-hidden="true"></span>
+          </span>
+          <span class="yt-body">
+            <strong>is this real?</strong>
+            <span class="yt-meta">Watch clip &rarr;</span>
+          </span>
+        </a>
+      </div>
+      <div class="head second reveal"><h2>New TikTok posts</h2><a class="btn" href="https://www.tiktok.com/@cheappickle" target="_blank" rel="noopener">Visit channel</a></div>
+      <div class="tt-grid">
+        <figure class="tt reveal"><iframe src="https://www.tiktok.com/player/v1/7449119946682010911?rel=0" title="It's getting sticky" loading="lazy" allow="fullscreen; encrypted-media" allowfullscreen></iframe>
+          <figcaption><a href="https://www.tiktok.com/@cheappickle/video/7449119946682010911" target="_blank" rel="noopener">It's getting sticky</a></figcaption></figure>
+        <figure class="tt reveal"><iframe src="https://www.tiktok.com/player/v1/7448397738254847262?rel=0" title="He stole it" loading="lazy" allow="fullscreen; encrypted-media" allowfullscreen></iframe>
+          <figcaption><a href="https://www.tiktok.com/@cheappickle/video/7448397738254847262" target="_blank" rel="noopener">He stole it</a></figcaption></figure>
+        <figure class="tt reveal"><iframe src="https://www.tiktok.com/player/v1/7447263768263822622?rel=0" title="Four in a row" loading="lazy" allow="fullscreen; encrypted-media" allowfullscreen></iframe>
+          <figcaption><a href="https://www.tiktok.com/@cheappickle/video/7447263768263822622" target="_blank" rel="noopener">Four in a row</a></figcaption></figure>
+        <figure class="tt reveal"><iframe src="https://www.tiktok.com/player/v1/7446595644283718942?rel=0" title="What the heck" loading="lazy" allow="fullscreen; encrypted-media" allowfullscreen></iframe>
+          <figcaption><a href="https://www.tiktok.com/@cheappickle/video/7446595644283718942" target="_blank" rel="noopener">What the heck</a></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="facts">
+    <div class="reveal"><h3>Made to order</h3><p>Each piece is produced after you order it.</p></div>
+    <div class="reveal"><h3>Faulty item?</h3><p>Print errors and visible quality problems are replaced or refunded.</p></div>
+    <div class="reveal"><h3>Check your size</h3><p>Size and change-of-mind returns are not accepted.</p></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <ul>
+      <li><a href="https://youtube.com/channel/UCI6iuVp86M118Pa2_0NcjOw" target="_blank" rel="noopener">YouTube</a></li>
+      <li><a href="https://www.instagram.com/realcheappickle" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://www.tiktok.com/@cheappickle" target="_blank" rel="noopener">TikTok</a></li>
+      <li><a href="https://www.twitch.tv/cheappickle" target="_blank" rel="noopener">Twitch</a></li>
+    </ul>
+    <ul>
+      <li><a href="#" data-shop-link>Contact support</a></li>
+      <li><a href="#" data-shop-link>All products</a></li>
+    </ul>
+  </div>
+  <div class="giant reveal" aria-hidden="true">CheapPickle</div>
+  <small>&copy; 2026 CheapPickle</small>
+</footer>
+
+<div class="yt-modal" id="ytModal" hidden role="dialog" aria-modal="true" aria-labelledby="ytModalTitle">
+  <div class="yt-modal-backdrop" data-close-modal></div>
+  <div class="yt-modal-box">
+    <div class="yt-modal-bar">
+      <strong id="ytModalTitle">CheapPickle Video</strong>
+      <div class="yt-modal-actions">
+        <a class="yt-ext" id="ytExternal" href="#" target="_blank" rel="noopener">Open on YouTube</a>
+        <button class="yt-close" type="button" data-close-modal aria-label="Close video">&times;</button>
+      </div>
+    </div>
+    <div class="yt-frame-wrap">
+      <iframe id="ytFrame" src="" title="YouTube video player" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
