@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>callmehhaley | Official merch store</title>
+<meta name="description" content="Official callmehhaley merch: Wave 2 hoodies, tees, hats and stickers in adult and kids sizes.">
+<meta name="theme-color" content="#ff5cb8">
+<meta property="og:title" content="callmehhaley official merch">
+<meta property="og:image" content="images/haley.jpg">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#shop">Skip to shop</a>
+
+<header class="top">
+  <div class="top-in">
+    <div class="top-l">
+      <button class="icon menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav id="nav" class="nav" aria-label="Main">
+        <a href="#top">Home</a>
+        <a href="#shop" data-filter="all">Catalog</a>
+        <a href="#shop" data-filter="kids">Kid's Collection</a>
+        <a href="#shop" data-filter="adult">Adult Collection</a>
+        <a href="https://www.callmehhaley.com/pages/contact" target="_blank" rel="noopener">Contact</a>
+        <label class="nav-curr"><span>Currency</span>
+          <select id="currencyMob" aria-label="Select currency (mobile)">
+            <option value="USD" selected>USD ($)</option>
+            <option value="CAD">CAD (CA$)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="GBP">GBP (£)</option>
+          </select>
+        </label>
+      </nav>
+    </div>
+    <a class="logo" href="#top" aria-label="callmehhaley home"><img src="images/logo.png" alt="CMH, callmehhaley" width="600" height="334"></a>
+    <div class="acts">
+      <label class="curr-wrap" aria-label="Currency">
+        <span class="flag" id="currFlag" aria-hidden="true"></span>
+        <select id="currency" aria-label="Select currency">
+          <option value="USD" selected>USD</option>
+          <option value="CAD">CAD</option>
+          <option value="EUR">EUR</option>
+          <option value="GBP">GBP</option>
+        </select>
+      </label>
+      <button class="icon" id="searchBtn" aria-label="Search merch" aria-expanded="false" aria-controls="headSearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+      <button class="icon" id="favBtn" aria-label="Open your wishlist"><svg viewBox="0 0 24 24"><path d="M12 20S3.5 15 3.5 9A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8.5 2c0 6-8.5 11-8.5 11Z"/></svg><b id="favCount" hidden>0</b></button>
+      <a class="icon acc-btn" href="https://www.callmehhaley.com/account" target="_blank" rel="noopener" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5a7 7 0 0 1 14 0"/></svg></a>
+      <button class="icon" id="bagBtn" aria-label="Open shopping bag"><svg viewBox="0 0 24 24"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><b id="bagCount" hidden>0</b></button>
+    </div>
+  </div>
+  <div class="head-search" id="headSearch" hidden>
+    <form class="hs-in" id="headSearchForm" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input id="hq" type="search" placeholder="Search hoodies, tees, hats, stickers…" autocomplete="off" aria-label="Search merch">
+      <button type="submit" class="btn gold hs-go">Search</button>
+      <button type="button" class="icon hs-x" id="closeSearch" aria-label="Close search">×</button>
+    </form>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero" aria-label="Wave 2">
+  <div class="rays" aria-hidden="true"></div>
+  <div class="hero-in">
+    <div class="hero-copy">
+      <h1>Wave 2 is here, and it’s very pink</h1>
+      <p>Four new Haley prints on soft hoodies and tees, in adult and kids sizes.</p>
+      <div class="btns">
+        <a class="btn gold" href="#shop">Shop Wave 2</a>
+        <a class="btn white" href="#dressup">Play dress-up</a>
+      </div>
+      <div class="prints" id="prints" role="group" aria-label="Choose a print"></div>
+    </div>
+    <div class="hero-art">
+      <svg class="bow" viewBox="0 0 600 330" aria-hidden="true" fill="none" stroke-width="26">
+        <path stroke="#ff8fa3" d="M23 330a277 277 0 0 1 554 0"/><path stroke="#ffc58a" d="M49 330a251 251 0 0 1 502 0"/><path stroke="#fff3a0" d="M75 330a225 225 0 0 1 450 0"/><path stroke="#a9efc5" d="M101 330a199 199 0 0 1 398 0"/><path stroke="#9adcff" d="M127 330a173 173 0 0 1 346 0"/><path stroke="#d3b8ff" d="M153 330a147 147 0 0 1 294 0"/>
+      </svg>
+      <img class="h-tee" id="heroTee" src="images/cut/fairy-tee.webp" alt="">
+      <img class="h-hood" id="heroHood" src="images/cut/fairy-hoodie.webp" alt="Rainbow Fairy hoodie in light pink">
+      <a class="h-tag" id="heroTag" href="https://www.callmehhaley.com/products/callmehhaley-rainbow-fairy-hoodie"><strong>Rainbow Fairy Hoodie</strong><span>$54.99</span></a>
+    </div>
+  </div>
+  <svg class="clouds" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#ffc4e6" d="M0 130V70c40-42 110-42 145-8 30-50 120-58 160-10 40-34 105-30 130 8 50-52 150-48 185 4 36-34 100-32 130 2 40-54 140-58 180-6 40-34 110-30 140 6 40-46 120-46 155-2 36-28 85-30 115-4 30-24 70-26 100-6v76Z"/>
+    <path fill="#fff" d="M0 130V98c60-36 130-28 160 4 45-44 130-40 165 2 40-30 100-28 130 2 50-44 140-42 180 0 40-30 100-28 135 2 45-42 135-42 175-2 40-28 105-26 135 4 45-38 125-36 160 0 50-34 140-34 200-6v26Z"/>
+  </svg>
+</section>
+
+<section id="shop" class="band shop">
+  <div class="shop-head">
+    <h2>The merch closet</h2>
+  </div>
+  <div class="cats" id="cats" role="group" aria-label="Filter merch"></div>
+  <div class="grid" id="grid" aria-live="polite"></div>
+  <div class="none" id="none" hidden><i class="face f5"></i><p>Hmm, nothing matches that.</p><button class="btn pink" id="clear">Show everything</button></div>
+</section>
+
+<section id="dressup" class="dress">
+  <div class="dress-in">
+    <div class="stage" id="stage">
+      <div class="stage-cloud" aria-hidden="true"></div>
+      <img class="s-top" id="sTop" alt=""><img class="s-hat" id="sHat" alt=""><img class="s-sheet" id="sSheet" alt="">
+    </div>
+    <div class="play">
+      <h2>Dress to impress, for real</h2>
+      <p>Use the arrows to mix a top, a hat and stickers. When you love it, save the whole look.</p>
+      <div id="slots"></div>
+      <div class="total"><span>Your look</span><strong id="total" aria-live="polite"></strong></div>
+      <div class="btns"><button class="btn gold" id="saveLook">Save look to wishlist</button><button class="btn white" id="shuffle">Surprise me</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="lab">
+  <div class="lab-photo"><img src="images/flower-worn.jpg" alt="Haley wearing the pink Flower Lounging T-shirt and teddy ears" loading="lazy" width="1000" height="1333"></div>
+  <div class="lab-body">
+    <h2>One flower tee, six moods</h2>
+    <p>Haley wears it in pink. Tap a colour to find yours.</p>
+    <img id="labImg" src="images/cut/flower-pink.webp" alt="Flower Lounging T-shirt in pink" width="810" height="847">
+    <div class="sw" id="sw" role="group" aria-label="Shirt colour"></div>
+    <div class="buy"><span><b id="labName">Pink</b><br><span id="labPrice">$24.99</span></span><a class="btn pink" href="https://www.callmehhaley.com/products/unisex-t-shirt-1">Get the flower tee</a></div>
+  </div>
+</section>
+
+<section id="sizes" class="band sizes">
+  <div class="fit">
+    <div class="fit-pic"><img id="fitImg" src="images/cut/moon-hoodie.webp" alt=""><span class="ln v"><b id="fitL"></b></span><span class="ln h"><b id="fitW"></b></span></div>
+    <div>
+      <h2>Find your fit</h2>
+      <p>Measure a hoodie or tee you already love, then match the numbers.</p>
+      <div class="pills" id="fitType" role="group" aria-label="Garment"></div>
+      <div class="pills small" id="fitUnit" role="group" aria-label="Units"><button data-u="in" aria-pressed="true">Inches</button><button data-u="cm" aria-pressed="false">Centimetres</button></div>
+      <table><thead id="fitHead"></thead><tbody id="fitBody"></tbody></table>
+      <p class="fine">Measurements may vary by up to 2 in (5 cm).</p>
+    </div>
+  </div>
+</section>
+
+<section id="hangout" class="hang">
+  <div class="hang-in">
+    <img class="poster" src="images/wave2.jpg" alt="CMH Wave 2 poster: Haley’s character in a teddy dress holding CMH shopping bags" loading="lazy" width="1200" height="1200">
+    <div>
+      <h2>Come hang out with Haley</h2>
+      <p>Roblox videos, dress-up challenges and first looks at new merch.</p>
+      <ul class="soc">
+        <li><a href="https://www.youtube.com/@callmehhaley"><i class="face f1"></i><span><strong>YouTube</strong>@callmehhaley</span></a></li>
+        <li><a href="https://www.tiktok.com/@callmehhaley"><i class="face f2"></i><span><strong>TikTok</strong>@callmehhaley</span></a></li>
+        <li><a href="https://instagram.com/callmehhaley"><i class="face f5"></i><span><strong>Instagram</strong>@callmehhaley</span></a></li>
+        <li><a href="https://x.com/callmehhaleyx"><i class="face f4"></i><span><strong>X</strong>@callmehhaleyx</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<a class="banner" href="#shop" aria-label="Back to all merch">
+  <picture><source media="(max-width:700px)" srcset="images/haley.jpg"><img src="images/banner.jpg" alt="callmehhaley hoodie, tee, beanie and cap around the CMH logo" loading="lazy" width="2400" height="1200"></picture>
+</a>
+<section id="newsletter" class="news band">
+  <div class="news-in">
+    <div class="news-copy">
+      <h2>Join our email list</h2>
+      <p>Get exclusive deals and early access to new Wave drops and merch.</p>
+    </div>
+    <form class="news-form" id="newsForm">
+      <label class="sr" for="newsEmail">Email address</label>
+      <input id="newsEmail" type="email" placeholder="Enter your email" required autocomplete="email">
+      <button class="btn gold" type="submit">Subscribe</button>
+    </form>
+    <p class="news-msg" id="newsMsg" role="status" hidden></p>
+  </div>
+</section>
+</main>
+
+<footer id="footer">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="foot-logo" href="#top" aria-label="callmehhaley home"><img src="images/logo.png" alt="callmehhaley" width="600" height="334"></a>
+      <p>Official merch store — soft hoodies, tees, hats &amp; stickers in adult and kids sizes.</p>
+      <div class="foot-soc">
+        <a href="https://www.youtube.com/@callmehhaley" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+        </a>
+        <a href="https://www.tiktok.com/@callmehhaley" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 6.6a4.8 4.8 0 0 1-3.8-4.4V1.5h-3.6v13.7a2.9 2.9 0 1 1-2-2.8V8.7a6.5 6.5 0 1 0 5.6 6.4V8.5a8.4 8.4 0 0 0 4.9 1.6V6.6h-1.1Z"/></svg>
+        </a>
+        <a href="https://instagram.com/callmehhaley" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6Zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
+        </a>
+        <a href="https://x.com/callmehhaleyx" target="_blank" rel="noopener" aria-label="X" title="X">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.4L6.3 22H3.2l7.2-8.3L1 2h6.3l4.4 5.8L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg>
+        </a>
+      </div>
+    </div>
+    <nav class="foot-col" aria-label="Shop">
+      <h3>Shop</h3>
+      <a href="#top">Home</a>
+      <a href="#shop" data-filter="all">Catalog</a>
+      <a href="#shop" data-filter="kids">Kid's Collection</a>
+      <a href="#shop" data-filter="adult">Adult Collection</a>
+      <a href="#sizes">Size guide</a>
+    </nav>
+    <nav class="foot-col" aria-label="Policies">
+      <h3>Help &amp; Policies</h3>
+      <a href="https://www.callmehhaley.com/pages/contact" target="_blank" rel="noopener">Contact</a>
+      <a href="https://www.callmehhaley.com/policies/shipping-policy" target="_blank" rel="noopener">Shipping policy</a>
+      <a href="https://www.callmehhaley.com/policies/refund-policy" target="_blank" rel="noopener">Refund policy</a>
+      <a href="https://www.callmehhaley.com/policies/privacy-policy" target="_blank" rel="noopener">Privacy policy</a>
+      <a href="https://www.callmehhaley.com/policies/terms-of-service" target="_blank" rel="noopener">Terms of service</a>
+      <a href="https://www.callmehhaley.com/pages/eu-withdrawal-form" target="_blank" rel="noopener">EU withdrawal form</a>
+    </nav>
+  </div>
+  <div class="foot-base">
+    <p>© 2026 callmehhaley.com</p>
+    <div class="foot-credit">
+      <p>Concept by <a href="https://www.shopliftstudio.com/" target="_blank" rel="noopener">Shoplift Studio</a> · <a href="mailto:info@shopliftstudio.com">info@shopliftstudio.com</a></p>
+      <p>Unofficial design proposal. Brand and images belong to callmehhaley.</p>
+    </div>
+  </div>
+</footer>
+
+<dialog id="quick" aria-label="Product details"><button class="icon x" aria-label="Close">×</button><div id="quickBody"></div></dialog>
+<dialog id="fav" class="drawer" aria-labelledby="favT"><button class="icon x" aria-label="Close">×</button><h2 id="favT">Your wishlist</h2><div id="favList"></div></dialog>
+<dialog id="bag" class="drawer" aria-labelledby="bagT"><button class="icon x" aria-label="Close">×</button><h2 id="bagT">Your bag</h2><div id="bagList"></div><div class="bag-foot" id="bagFoot" hidden></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
