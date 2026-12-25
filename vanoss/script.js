@@ -149,13 +149,49 @@
     card.addEventListener('mouseleave', () => { hat.src = 'images/bucket-0.webp'; });
   }
 
+  /* Search: filters the products on this page as you type */
+  const search = $('.search'), field = $('.search input'), note = $('.found-note'), found = $('.found-list');
+  const squash = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const alike = [[/tee/i, 'tshirt shirt top'], [/hoodie/i, 'hoody sweatshirt jumper top'], [/snapback/i, 'hat cap headwear'], [/beanie/i, 'hat headwear'],
+    [/bucket/i, 'headwear cap'], [/speaker/i, 'wifi audio music sale'], [/grey/i, 'gray'], [/creme/i, 'cream white']];
+  const catalogue = $$('[data-add]').map(b => {
+    const d = b.dataset, home = b.closest('section'), text = `${d.name} ${d.colour} ${home.id}`;
+    return {
+      name: d.name, colour: d.colour, price: +d.price, img: d.img,
+      url: $('a[href*="/products/"]', b.closest('.item') || home).href,
+      words: (text + ' ' + alike.filter(([re]) => re.test(text)).map(a => a[1]).join(' ')).split(/\s+/).map(squash)
+    };
+  });
+  const lookup = () => {
+    const terms = field.value.split(/\s+/).map(squash).filter(Boolean);
+    const hits = terms.length ? catalogue.filter(p => terms.every(t => p.words.some(w => w.startsWith(t)))) : catalogue.slice(0, 6);
+    note.textContent = !terms.length ? 'New in RE//MIX and Liminal'
+      : hits.length ? `${hits.length} ${hits.length === 1 ? 'product' : 'products'}`
+      : 'Nothing matches that. Try hoodie, tee, hat or glow.';
+    found.innerHTML = hits.map(p => `<li><a href="${p.url}" target="_blank" rel="noopener"><img src="${p.img}" alt=""><h3>${p.name}</h3><p>${p.colour}, $${p.price.toFixed(2)}</p></a></li>`).join('');
+    search.scrollTop = 0;
+  };
+  field.addEventListener('input', lookup);
+  $('.search-open').addEventListener('click', () => { field.value = ''; lookup(); search.showModal(); field.focus(); });
+  field.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); search.close(); } });
+  $('.search-close').addEventListener('click', () => search.close());
+  search.addEventListener('click', e => { if (e.target === search) search.close(); });
+  /* Enter opens a single match, otherwise it keeps the list on screen */
+  $('.search-bar').addEventListener('submit', e => {
+    e.preventDefault();
+    const links = $$('a', found);
+    if (field.value.trim() && links.length === 1) links[0].click(); else field.blur();
+  });
+
   /* Bag */
   const bag = $('.bag'), lines = $('.lines'), count = $('.count'), items = new Map();
   const money = n => '$' + n.toFixed(2);
   const render = () => {
     lines.innerHTML = [...items].map(([id, i]) => `<li><img src="${i.img}" alt=""><div><h3>${i.name}</h3><p>${i.colour}, ${money(i.price)}</p></div><div class="qty"><button type="button" data-step="-1" data-id="${id}" aria-label="Remove one ${i.name}">\u2212</button><span>${i.qty}</span><button type="button" data-step="1" data-id="${id}" aria-label="Add one more ${i.name}">+</button></div></li>`).join('');
     const all = [...items.values()];
-    count.textContent = all.reduce((n, i) => n + i.qty, 0);
+    const n = all.reduce((sum, i) => sum + i.qty, 0);
+    count.textContent = n; count.hidden = !n;
+    $('.bag-open').setAttribute('aria-label', `Bag, ${n} ${n === 1 ? 'item' : 'items'}`);
     $('.total').textContent = money(all.reduce((n, i) => n + i.qty * i.price, 0));
   };
   $$('[data-add]').forEach(b => b.addEventListener('click', () => {
