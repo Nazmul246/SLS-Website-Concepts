@@ -14,6 +14,12 @@
   fitWord();
   if (document.fonts) document.fonts.ready.then(fitWord);
 
+  /* Header is clear at the top of the page, glass once you scroll */
+  const head = $('.top');
+  const tint = () => head.classList.toggle('clear', scrollY < 24);
+  addEventListener('scroll', tint, { passive: true });
+  tint();
+
   /* Slideshow: the owl mark pops up, then opens into the next photo */
   const show = $('.show'), stage = $('.stage'), slides = $$('.slide'), ticks = $$('.ticks button');
   const pause = $('.pause');

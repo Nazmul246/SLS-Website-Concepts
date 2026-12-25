@@ -37,6 +37,12 @@ h3{font-size:1rem;font-weight:600;line-height:1.3}
 .count.bump{animation:bump .5s var(--out)}
 @keyframes bump{0%{transform:scale(1.5);background:var(--acid);color:var(--ink)}}
 
+/* over the slideshow: no bar, white marks. Turns to glass on scroll. */
+.top,.count{transition:background .35s,color .35s}
+.logo path{fill:currentColor}
+.js .top.clear{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;color:#fff}
+.js .top.clear .count{background:#fff;color:var(--ink)}
+
 /* product */
 .item{min-width:0;display:flex;flex-direction:column}
 .pic{display:block;flex:1}
@@ -50,7 +56,9 @@ h3{font-size:1rem;font-weight:600;line-height:1.3}
 @keyframes sway{0%{transform:rotate(0)}18%{transform:rotate(2.6deg)}42%{transform:rotate(-1.8deg)}65%{transform:rotate(1deg)}84%{transform:rotate(-.4deg)}100%{transform:rotate(0)}}
 
 /* slideshow: the next photo opens through the owl */
-.stage{position:relative;height:calc(100vh - var(--bar) - 72px);height:calc(100svh - var(--bar) - 72px);min-height:420px;overflow:hidden;background:#101113;touch-action:pan-y}
+.show{margin-top:calc(var(--bar)*-1)}
+.stage::before{content:"";position:absolute;inset:0 0 auto;height:calc(var(--bar)*1.9);z-index:3;background:linear-gradient(rgb(8 9 6/.62),transparent);pointer-events:none}
+.stage{position:relative;height:calc(100vh - 72px);height:calc(100svh - 72px);min-height:420px;overflow:hidden;background:#101113;touch-action:pan-y}
 .slide{position:absolute;inset:0;visibility:hidden;overflow:hidden;color:#fff}
 .slide.on{visibility:visible;z-index:1}
 .slide.coming{visibility:visible;z-index:2;will-change:clip-path}
@@ -59,7 +67,7 @@ h3{font-size:1rem;font-weight:600;line-height:1.3}
 .slide.coming img{animation:settle 1.9s var(--out) both}
 @keyframes settle{from{transform:scale(1.14)}}
 .copy{position:absolute;left:var(--pad);bottom:clamp(28px,5vh,56px);display:flex;flex-direction:column;align-items:flex-start}
-.s-glow .copy{top:clamp(32px,9vh,104px);bottom:auto}
+.s-glow .copy{top:calc(var(--bar) + clamp(28px,8vh,92px));bottom:auto}
 .s-remix img{object-position:50% 72%}
 .s-remix .copy{left:58%;bottom:28px}
 .s-remix .sub{margin:10px 0 16px}
@@ -196,13 +204,14 @@ mark{background:var(--acid);color:var(--ink);padding:4px 10px;font-size:1rem;let
   .rail .hang>img,.rail .h-hoodini .hang>img{height:auto;max-height:none}
   .tag{flex-direction:column;gap:10px}
   .add{min-height:44px;width:100%}
-  .stage{height:calc(100svh - var(--bar) - 68px);min-height:500px}
+  .stage{height:calc(100svh - 68px);min-height:500px}
   .s-glow{background:#0b0c0e}.s-liminal{background:#12120a}.s-remix{background:#0b1214}
   .slide img{height:calc(100% - 172px)}
   .slide::after,.s-liminal::after,.s-remix::after{content:"";position:absolute;inset:auto 0 171px;height:110px;background:linear-gradient(transparent,var(--slide-bg));pointer-events:none}
   .s-glow{--slide-bg:#0b0c0e}.s-liminal{--slide-bg:#12120a}.s-remix{--slide-bg:#0b1214}
   .s-glow img{object-position:64% 50%}
   .s-liminal img{object-position:28% 50%}
+  .s-remix img{margin-top:var(--bar);height:calc(100% - 172px - var(--bar));object-position:50% 50%}
   .copy,.s-glow .copy,.s-remix .copy{left:var(--pad);right:var(--pad);top:auto;bottom:20px}
   .big,.s-remix .big{font-size:clamp(2.5rem,12vw,4.5rem)}
   .big span{display:inline-block;vertical-align:top}
